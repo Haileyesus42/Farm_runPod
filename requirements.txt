@@ -1,0 +1,5 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+opencv-python-headless==4.10.0.84  # Headless for server (no Qt/OpenGL)
+numpy==2.1.1
+ultralytics==8.3.5  # Latest as of Oct 2025; includes YOLOv8
