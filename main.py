@@ -5,17 +5,21 @@ import numpy as np
 from ultralytics import YOLO
 import threading
 import time
+import os
 from contextlib import asynccontextmanager
 
-CAMERA_SOURCE = 'http://10.48.85.226:8080/video'  
-FRAME_SKIP = 1 
+# Configured through the environment so the same image can be deployed to
+# different cameras/pods. See README.md for the full list.
+CAMERA_SOURCE = os.getenv('CAMERA_SOURCE', 'http://10.48.85.226:8080/video')
+MODEL_PATH = os.getenv('MODEL_PATH', 'yolov8n-pose.pt')
+FRAME_SKIP = int(os.getenv('FRAME_SKIP', '1'))
 
 raw_frame = None
 processed_frame = None
 lock = threading.Lock()
 running = True
 
-model = YOLO('yolov8n-pose.pt') 
+model = YOLO(MODEL_PATH)
 
 def capture_frames():
     global raw_frame, running
@@ -107,4 +111,4 @@ async def detect(file: UploadFile = File(...)):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=int(os.getenv('PORT', '8000')))
