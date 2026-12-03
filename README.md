@@ -72,3 +72,7 @@ curl -F file=@frame.jpg http://localhost:8000/detect -o annotated.jpg
 - **Endpoint is unvalidated.** `POST /detect` decodes whatever it receives; reject non-image uploads at the proxy.
 - **Weights are committed.** `yolov8n-pose.pt` (6.8 MB) ships with the repo so a container build does not depend on Ultralytics' download host. Replace it with your own fine-tuned model via `MODEL_PATH`.
 - **CPU will be slow.** The nano model runs on CPU, but not at a useful frame rate; a GPU is assumed.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
